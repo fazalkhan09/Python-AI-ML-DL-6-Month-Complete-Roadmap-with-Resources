@@ -9,7 +9,7 @@
 
 **A structured, phase-by-phase learning path from beginner Python to production AI — with free courses, verified links, and two specialized career tracks.**
 
-[🌐 Live Roadmap](https://69a8e436be4dda7f3f8a07de--python-ai-roadmap.netlify.app/) · [📌 Overview](#-overview) · [🗺️ Phases](#-phases) · [🎯 Career Tracks](#-career-tracks) · [🛠️ Projects](#-portfolio-projects) · [📚 Resources](#-resources)
+[🌐 Live Roadmap](https://python-ai-roadmap.netlify.app/) · [📌 Overview](#-overview) · [🗺️ Phases](#-phases) · [🎯 Career Tracks](#-career-tracks) · [🛠️ Projects](#-portfolio-projects) · [📚 Resources](#-resources)
 
 </div>
 
