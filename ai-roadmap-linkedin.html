@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI/ML/DL Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1200px;
+    height: 628px;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+    background: #020817;
+  }
+
+  .canvas {
+    width: 1200px;
+    height: 628px;
+    position: relative;
+    background: #020817;
+    overflow: hidden;
+  }
+
+  /* Animated grid background */
+  .grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,170,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,170,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Glowing orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+  }
+  .orb-1 { width: 500px; height: 500px; background: #00ffaa; top: -200px; left: -100px; animation: pulse 6s ease-in-out infinite; }
+  .orb-2 { width: 400px; height: 400px; background: #0066ff; top: 100px; right: -100px; animation: pulse 8s ease-in-out infinite reverse; }
+  .orb-3 { width: 300px; height: 300px; background: #aa00ff; bottom: -100px; left: 400px; animation: pulse 7s ease-in-out infinite 2s; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.35; }
+    50% { transform: scale(1.1); opacity: 0.5; }
+  }
+
+  /* Diagonal accent line */
+  .accent-line {
+    position: absolute;
+    width: 2px;
+    height: 800px;
+    background: linear-gradient(180deg, transparent, #00ffaa44, transparent);
+    transform: rotate(-15deg);
+    top: -100px;
+    left: 580px;
+  }
+
+  .content {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    height: 100%;
+  }
+
+  /* LEFT PANEL */
+  .left {
+    width: 580px;
+    padding: 52px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,255,170,0.1);
+    border: 1px solid rgba(0,255,170,0.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    width: fit-content;
+    margin-bottom: 20px;
+  }
+  .badge-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ffaa; box-shadow: 0 0 8px #00ffaa; }
+  .badge span { font-family: 'Space Mono', monospace; font-size: 11px; color: #00ffaa; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .headline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 58px;
+    line-height: 1.0;
+    color: #ffffff;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+  }
+  .headline .accent { color: #00ffaa; }
+  .headline .dim { color: #334155; }
+
+  .subline {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: #64748b;
+    letter-spacing: -0.5px;
+    margin-bottom: 28px;
+  }
+
+  .description {
+    font-size: 15px;
+    color: #94a3b8;
+    line-height: 1.6;
+    max-width: 420px;
+    margin-bottom: 32px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 36px;
+  }
+  .stat { display: flex; flex-direction: column; gap: 2px; }
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 28px;
+    font-weight: 700;
+    color: #00ffaa;
+  }
+  .stat-label { font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .url {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #334155;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid #1e293b;
+    border-radius: 6px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+
+  /* RIGHT PANEL — Roadmap visual */
+  .right {
+    flex: 1;
+    padding: 40px 40px 40px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .phase-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .phase {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+  }
+
+  .phase-connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 32px;
+    flex-shrink: 0;
+  }
+
+  .phase-node {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    border: 2px solid;
+    z-index: 2;
+    position: relative;
+  }
+
+  .phase-line {
+    width: 2px;
+    flex: 1;
+    min-height: 10px;
+    background: linear-gradient(180deg, currentColor, transparent);
+    opacity: 0.25;
+    margin: 2px 0;
+  }
+
+  .phase-body {
+    flex: 1;
+    padding: 8px 0 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: #e2e8f0;
+  }
+
+  .phase-sub {
+    font-size: 11.5px;
+    color: #475569;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .phase-tags {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 3px;
+  }
+
+  .tag {
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    border: 1px solid;
+    letter-spacing: 0.05em;
+  }
+
+  /* Color themes per phase */
+  .p1 { --c: #00ffaa; }
+  .p2 { --c: #00aaff; }
+  .p3 { --c: #ff6600; }
+  .p4 { --c: #aa00ff; }
+  .p5 { --c: #ff0088; }
+  .p6 { --c: #ffd700; }
+
+  .phase .phase-node { border-color: var(--c); color: var(--c); }
+  .phase .phase-line { color: var(--c); }
+  .phase .phase-title { color: #f1f5f9; }
+  .phase .tag { border-color: color-mix(in srgb, var(--c) 40%, transparent); color: var(--c); background: color-mix(in srgb, var(--c) 8%, transparent); }
+  .phase .phase-sub { color: color-mix(in srgb, var(--c) 60%, #475569); }
+
+  .divider {
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.06), transparent);
+    margin: 0 12px;
+  }
+
+  /* bottom bar */
+  .bottom-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00ffaa, #0066ff, #aa00ff, #ff0088, #ffd700);
+  }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="accent-line"></div>
+
+  <div class="content">
+    <!-- LEFT -->
+    <div class="left">
+      <div>
+        <div class="badge">
+          <div class="badge-dot"></div>
+          <span>Free Roadmap 2026</span>
+        </div>
+        <div class="headline">
+          Python<br><span class="accent">→ AI</span><br><span class="dim">·ML·DL</span>
+        </div>
+        <div class="subline">6-Month Complete Roadmap</div>
+        <div class="description">
+          From zero Python to production AI — with free courses, verified links, and specialized tracks for Researchers & Developers.
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">6</div>
+            <div class="stat-label">Months</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">5</div>
+            <div class="stat-label">Phases</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">40+</div>
+            <div class="stat-label">Topics</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Resources</div>
+          </div>
+        </div>
+      </div>
+      <div class="url">🔗 https://69a8e436be4dda7f3f8a07de--python-ai-roadmap.netlify.app/</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- RIGHT -->
+    <div class="right">
+      <div class="phase-list">
+
+        <div class="phase p1">
+          <div class="phase-connector">
+            <div class="phase-node">01</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-body">
+            <div class="phase-title">Python Fundamentals</div>
+            <div class="phase-sub">Month 1 · ~10–12 hrs/week</div>
+            <div class="phase-tags">
+              <span class="tag">OOP</span><span class="tag">Data Structures</span><span class="tag">Functions</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase p2">
+          <div class="phase-connector">
+            <div class="phase-node">02</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-body">
+            <div class="phase-title">Data Science Libraries</div>
+            <div class="phase-sub">Month 2 · NumPy · Pandas · Math</div>
+            <div class="phase-tags">
+              <span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Statistics</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase p3">
+          <div class="phase-connector">
+            <div class="phase-node">03</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-body">
+            <div class="phase-title">Machine Learning</div>
+            <div class="phase-sub">Month 3 · Classical ML · scikit-learn</div>
+            <div class="phase-tags">
+              <span class="tag">SVM</span><span class="tag">XGBoost</span><span class="tag">PCA</span><span class="tag">Cross-Validation</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase p4">
+          <div class="phase-connector">
+            <div class="phase-node">04</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-body">
+            <div class="phase-title">Deep Learning Foundations</div>
+            <div class="phase-sub">Month 4 · PyTorch · CNNs · RNNs</div>
+            <div class="phase-tags">
+              <span class="tag">PyTorch</span><span class="tag">Backprop</span><span class="tag">LSTM</span><span class="tag">ResNet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase p5">
+          <div class="phase-connector">
+            <div class="phase-node">05</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-body">
+            <div class="phase-title">Advanced Deep Learning</div>
+            <div class="phase-sub">Month 5 · Transformers · NLP · GenAI</div>
+            <div class="phase-tags">
+              <span class="tag">BERT</span><span class="tag">GPT</span><span class="tag">Diffusion</span><span class="tag">HuggingFace</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phase p6">
+          <div class="phase-connector">
+            <div class="phase-node">06</div>
+          </div>
+          <div class="phase-body">
+            <div class="phase-title">Specialize — Research or Dev</div>
+            <div class="phase-sub">Month 6 · Two career tracks</div>
+            <div class="phase-tags">
+              <span class="tag">🔬 Research</span><span class="tag">💻 MLOps</span><span class="tag">RAG</span><span class="tag">LLM Apps</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar"></div>
+</div>
+</body>
+</html>
