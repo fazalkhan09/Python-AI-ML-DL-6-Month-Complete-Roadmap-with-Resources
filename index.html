@@ -1,0 +1,539 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>6-Month Roadmap: Python to AI/ML/DL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0e1a;color:#e2e8f0;line-height:1.6}
+.hero{background:linear-gradient(135deg,#1a1f3a,#0d1117,#1a1f3a);padding:60px 20px;text-align:center;border-bottom:1px solid #2d3748}
+.hero h1{font-size:2.4em;background:linear-gradient(90deg,#6366f1,#8b5cf6,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.hero p{color:#94a3b8;max-width:620px;margin:0 auto 20px}
+.stats{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.stat{background:#1e2540;border:1px solid #374151;border-radius:10px;padding:12px 22px;text-align:center}
+.stat-num{font-size:1.8em;font-weight:bold;color:#6366f1}
+.stat-label{color:#94a3b8;font-size:0.82em}
+.tabs{display:flex;gap:0;border-bottom:1px solid #2d3748;background:#0f1424;justify-content:center;padding:0 10px;overflow-x:auto;position:sticky;top:0;z-index:100}
+.tab{padding:12px 16px;cursor:pointer;border:none;background:none;color:#94a3b8;font-size:0.85em;transition:all .2s;border-bottom:3px solid transparent;white-space:nowrap}
+.tab.active{color:#6366f1;border-bottom-color:#6366f1;background:#1a1f3a}
+.tab:hover{color:#c7d2fe;background:#1a1f3a}
+.content{max-width:1100px;margin:0 auto;padding:25px 18px}
+.section{display:none}
+.section.active{display:block}
+.phase{background:#131929;border:1px solid #2d3748;border-radius:14px;margin-bottom:28px;overflow:hidden}
+.phase-header{padding:18px 22px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.ph1{background:linear-gradient(90deg,#1e3a8a,#1d4ed8)}
+.ph2{background:linear-gradient(90deg,#064e3b,#047857)}
+.ph3{background:linear-gradient(90deg,#581c87,#7c3aed)}
+.ph4{background:linear-gradient(90deg,#7c2d12,#c2410c)}
+.ph5{background:linear-gradient(90deg,#831843,#be185d)}
+.phase-icon{font-size:1.4em}
+.phase-title{flex:1}
+.phase-title h2{font-size:1.2em;margin-bottom:2px}
+.phase-title .meta{color:rgba(255,255,255,.7);font-size:0.8em}
+.pt{color:white;font-size:1.1em;transition:transform .3s}
+.pt.open{transform:rotate(180deg)}
+.pb{padding:22px;display:none}
+.pb.open{display:block}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-bottom:22px}
+.tc{background:#1a2035;border:1px solid #2d3748;border-radius:10px;padding:16px;transition:border-color .2s}
+.tc:hover{border-color:#4f46e5}
+.tc h4{color:#c7d2fe;margin-bottom:8px;font-size:0.9em}
+.tc ul{list-style:none}
+.tc li{color:#94a3b8;font-size:0.82em;padding:2px 0 2px 14px;position:relative}
+.tc li::before{content:"→";position:absolute;left:0;color:#6366f1;font-size:0.9em}
+.res h3{color:#c7d2fe;font-size:0.9em;margin-bottom:10px;padding-bottom:5px;border-bottom:1px solid #2d3748;margin-top:18px}
+.rl{display:flex;flex-direction:column;gap:8px}
+.ri{background:#0f1424;border:1px solid #2d3748;border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;text-decoration:none;transition:border-color .2s}
+.ri:hover{border-color:#6366f1;background:#1a1f3a}
+.rb{padding:2px 9px;border-radius:20px;font-size:0.68em;font-weight:bold;white-space:nowrap}
+.bf{background:#065f46;color:#6ee7b7}
+.ba{background:#1e3a5f;color:#93c5fd}
+.rn{flex:1;color:#e2e8f0;font-size:0.85em}
+.rp{color:#94a3b8;font-size:0.75em}
+.ra{color:#6366f1}
+.tip{background:#1a2035;border:1px solid #4f46e5;border-left:4px solid #6366f1;border-radius:8px;padding:13px 16px;margin-top:16px}
+.tip .tt{color:#a5b4fc;font-weight:bold;font-size:0.82em;margin-bottom:5px}
+.tip p{color:#94a3b8;font-size:0.82em}
+.timeline{display:flex;background:#131929;border:1px solid #2d3748;border-radius:14px;overflow:hidden;margin-bottom:26px}
+.mb{flex:1;padding:16px 10px;text-align:center;border-right:1px solid #2d3748}
+.mb:last-child{border-right:none}
+.mn{font-size:1.2em;font-weight:bold;color:#6366f1}
+.mname{font-size:0.68em;color:#94a3b8;margin-bottom:5px}
+.mtp{font-size:0.68em;color:#c7d2fe}
+.sh{font-size:1.3em;font-weight:bold;color:#c7d2fe;margin:26px 0 14px;padding-bottom:7px;border-bottom:2px solid #6366f1}
+.shr{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sr{display:flex;gap:10px;margin-bottom:9px}
+.sn{background:#6366f1;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.72em;font-weight:bold;flex-shrink:0;margin-top:2px}
+.sc strong{color:#c7d2fe;font-size:0.85em}
+.sc p{color:#94a3b8;font-size:0.78em}
+.pc{background:#1a2035;border:1px solid #2d3748;border-radius:10px;padding:16px;margin-bottom:10px}
+.pc h4{color:#a5b4fc;margin-bottom:5px;font-size:0.9em}
+.pc p{color:#94a3b8;font-size:0.8em}
+.d{display:inline-block;padding:2px 8px;border-radius:10px;font-size:0.7em;margin-left:7px}
+.de{background:#065f46;color:#6ee7b7}
+.dm{background:#713f12;color:#fde68a}
+.dh{background:#7f1d1d;color:#fca5a5}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bn{width:130px;color:#c7d2fe;font-size:0.82em}
+.bb{flex:1;height:7px;background:#2d3748;border-radius:4px;overflow:hidden}
+.bf2{height:100%;border-radius:4px;background:linear-gradient(90deg,#6366f1,#8b5cf6)}
+@media(max-width:700px){.timeline{flex-direction:column}.mb{border-right:none;border-bottom:1px solid #2d3748}.shr{grid-template-columns:1fr}.hero h1{font-size:1.7em}}
+</style></head>
+<body>
+<div class="hero">
+<h1>🚀 Python → AI · ML · DL</h1>
+<h1>6-Month Complete Roadmap</h1>
+<p>A structured learning path from beginner Python to production AI — with free courses, verified links, and specialized tracks for Researchers and Developers</p>
+<div class="stats">
+<div class="stat"><div class="stat-num">6</div><div class="stat-label">Months</div></div>
+<div class="stat"><div class="stat-num">5</div><div class="stat-label">Phases</div></div>
+<div class="stat"><div class="stat-num">40+</div><div class="stat-label">Topics</div></div>
+<div class="stat"><div class="stat-num">50+</div><div class="stat-label">Resources</div></div>
+<div class="stat"><div class="stat-num">2</div><div class="stat-label">Career Tracks</div></div>
+</div></div>
+<div class="tabs">
+<button class="tab active" onclick="show('ov',this)">📅 Overview</button>
+<button class="tab" onclick="show('py',this)">🐍 Python</button>
+<button class="tab" onclick="show('lib',this)">📊 Libraries</button>
+<button class="tab" onclick="show('ml',this)">🤖 ML</button>
+<button class="tab" onclick="show('dl',this)">🧠 Deep Learning</button>
+<button class="tab" onclick="show('res',this)">🔬 Research</button>
+<button class="tab" onclick="show('dev',this)">💻 Developer</button>
+<button class="tab" onclick="show('proj',this)">🛠 Projects</button>
+</div>
+<div class="content">
+
+<div id="ov" class="section active">
+<div class="timeline">
+<div class="mb"><div class="mn">1</div><div class="mname">Month 1</div><div class="mtp">Python<br>Basics + OOP</div></div>
+<div class="mb"><div class="mn">2</div><div class="mname">Month 2</div><div class="mtp">NumPy, Pandas<br>Matplotlib + Math</div></div>
+<div class="mb"><div class="mn">3</div><div class="mname">Month 3</div><div class="mtp">Machine Learning<br>scikit-learn</div></div>
+<div class="mb"><div class="mn">4</div><div class="mname">Month 4</div><div class="mtp">Deep Learning<br>PyTorch / TF</div></div>
+<div class="mb"><div class="mn">5</div><div class="mname">Month 5</div><div class="mtp">CNNs, RNNs<br>Transformers</div></div>
+<div class="mb"><div class="mn">6</div><div class="mname">Month 6</div><div class="mtp">Specialize<br>Research or Dev</div></div>
+</div>
+<div class="shr">
+<div>
+<div class="sh" style="font-size:1em;margin-top:0">📈 Skills You'll Build</div>
+<div class="bar"><div class="bn">Python Programming</div><div class="bb"><div class="bf2" style="width:95%"></div></div></div>
+<div class="bar"><div class="bn">Data Analysis</div><div class="bb"><div class="bf2" style="width:85%"></div></div></div>
+<div class="bar"><div class="bn">Data Visualization</div><div class="bb"><div class="bf2" style="width:80%"></div></div></div>
+<div class="bar"><div class="bn">Classical ML</div><div class="bb"><div class="bf2" style="width:80%"></div></div></div>
+<div class="bar"><div class="bn">Deep Learning</div><div class="bb"><div class="bf2" style="width:72%"></div></div></div>
+<div class="bar"><div class="bn">NLP/Transformers</div><div class="bb"><div class="bf2" style="width:65%"></div></div></div>
+<div class="bar"><div class="bn">MLOps/Deployment</div><div class="bb"><div class="bf2" style="width:55%"></div></div></div>
+</div>
+<div>
+<div class="sh" style="font-size:1em;margin-top:0">📌 How to Use This Roadmap</div>
+<ul style="color:#94a3b8;font-size:0.83em;line-height:2;padding-left:18px">
+<li>Follow phases in order — each builds on the last</li>
+<li>Spend 2–4 hours/day studying and coding</li>
+<li>Complete mini-projects at end of each phase</li>
+<li>Audit courses free on Coursera (click Audit option)</li>
+<li>Use Google Colab for free GPU access</li>
+<li>In Month 6, branch into Research or Developer track</li>
+<li>Build GitHub portfolio throughout</li>
+<li>Join: Kaggle, fast.ai forums, Hugging Face community</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div id="py" class="section">
+<div class="phase">
+<div class="phase-header ph1" onclick="tog(this)">
+<div class="phase-icon">🐍</div>
+<div class="phase-title"><h2>Phase 1 — Python Fundamentals</h2><div class="meta">Month 1 · ~10–12 hrs/week · Start here, zero experience needed</div></div>
+<div class="pt">▼</div></div>
+<div class="pb open">
+<div class="tg">
+<div class="tc"><h4>🔤 Basics & Syntax</h4><ul><li>Variables, data types, operators</li><li>Strings and string methods</li><li>Input/output, f-strings</li><li>Comments, indentation</li></ul></div>
+<div class="tc"><h4>🔁 Control Flow</h4><ul><li>if / elif / else</li><li>for loops and while loops</li><li>break, continue, pass</li><li>List comprehensions</li></ul></div>
+<div class="tc"><h4>📦 Data Structures</h4><ul><li>Lists and list methods</li><li>Tuples — immutable sequences</li><li>Dictionaries — key-value pairs</li><li>Sets — unique collections</li></ul></div>
+<div class="tc"><h4>⚙️ Functions</h4><ul><li>Defining and calling functions</li><li>Parameters, *args, **kwargs</li><li>Return values and scope</li><li>Lambda functions</li></ul></div>
+<div class="tc"><h4>🗂️ Files & Exceptions</h4><ul><li>Reading/writing files</li><li>try / except / finally</li><li>Custom exceptions</li><li>Context managers (with)</li></ul></div>
+<div class="tc"><h4>🏗️ Object-Oriented Programming</h4><ul><li>Classes and objects</li><li>__init__, self, methods</li><li>Inheritance and polymorphism</li><li>Encapsulation</li></ul></div>
+<div class="tc"><h4>📚 Intermediate Python</h4><ul><li>Modules and packages, pip</li><li>Generators and iterators</li><li>Decorators and closures</li><li>Virtual environments</li></ul></div>
+<div class="tc"><h4>🔢 Python for Data</h4><ul><li>Working with JSON &amp; CSV</li><li>Regular expressions (re)</li><li>datetime module</li><li>os and sys modules</li></ul></div>
+</div>
+<div class="res">
+<h3>📚 Phase 1 — Courses & Resources</h3>
+<div class="rl">
+<a href="https://www.coursera.org/learn/python" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Programming for Everybody (Getting Started with Python)</div><div class="rp">University of Michigan · Coursera · Dr. Chuck · ⭐ 4.8</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.coursera.org/learn/python-crash-course" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Crash Course on Python</div><div class="rp">Google · Coursera · Beginner-friendly, great exercises</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.coursera.org/learn/python-for-applied-data-science-ai" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Python for Data Science, AI & Development</div><div class="rp">IBM · Coursera · Python + Pandas + NumPy intro</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.w3schools.com/python/" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">W3Schools Python Tutorial</div><div class="rp">W3Schools · Complete reference + interactive exercises</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.kaggle.com/learn/python" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Python (Micro-Course)</div><div class="rp">Kaggle Learn · Fast, practical, with exercises</div></div>
+<span class="ra">↗</span></a>
+<a href="https://docs.python.org/3/tutorial/" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Official Python Tutorial</div><div class="rp">Python.org · Comprehensive beginner to intermediate</div></div>
+<span class="ra">↗</span></a>
+</div></div>
+<div class="tip"><div class="tt">💡 Phase 1 Tips</div><p>Practice by writing small scripts daily. Use Google Colab (free) — no installation needed. Don't memorize syntax — focus on problem-solving logic. Build at least one mini-project: a calculator, word frequency counter, or simple quiz app.</p></div>
+</div></div>
+</div>
+
+<div id="lib" class="section">
+<div class="phase">
+<div class="phase-header ph2" onclick="tog(this)">
+<div class="phase-icon">📊</div>
+<div class="phase-title"><h2>Phase 2 — Data Science Libraries</h2><div class="meta">Month 2 · NumPy · Pandas · Matplotlib · Math & Statistics</div></div>
+<div class="pt">▼</div></div>
+<div class="pb open">
+<div class="tg">
+<div class="tc"><h4>🔢 NumPy</h4><ul><li>Creating arrays (1D, 2D, nD)</li><li>Indexing, slicing, reshaping</li><li>Mathematical operations</li><li>Broadcasting rules</li><li>Linear algebra (dot, matrix mult)</li><li>Random number generation</li></ul></div>
+<div class="tc"><h4>🐼 Pandas</h4><ul><li>Series and DataFrames</li><li>Reading CSV, Excel, JSON</li><li>Data selection and filtering</li><li>Handling missing values (fillna, dropna)</li><li>Groupby and aggregation</li><li>Merging, joining, concatenating</li><li>Time series basics</li></ul></div>
+<div class="tc"><h4>📈 Matplotlib</h4><ul><li>Line, bar, scatter, pie charts</li><li>Subplots and figure layout</li><li>Customizing: labels, colors, styles</li><li>Histograms and box plots</li><li>Saving figures</li></ul></div>
+<div class="tc"><h4>🎨 Seaborn</h4><ul><li>Statistical visualizations</li><li>Heatmaps and pairplots</li><li>Distribution plots (KDE, violin)</li><li>Regression plots</li><li>Categorical plots</li></ul></div>
+<div class="tc"><h4>🧮 Linear Algebra for ML</h4><ul><li>Vectors and vector operations</li><li>Matrix multiplication</li><li>Transpose, inverse</li><li>Eigenvalues &amp; eigenvectors</li><li>Singular Value Decomposition (SVD)</li></ul></div>
+<div class="tc"><h4>📐 Calculus & Optimization</h4><ul><li>Derivatives and gradients</li><li>Partial derivatives</li><li>Chain rule</li><li>Gradient descent intuition</li><li>Convex vs. non-convex functions</li></ul></div>
+<div class="tc"><h4>📊 Probability & Statistics</h4><ul><li>Probability axioms, Bayes' theorem</li><li>Random variables, distributions</li><li>Normal, Bernoulli, Poisson</li><li>Expected value, variance, std</li><li>Hypothesis testing basics</li><li>Correlation and covariance</li></ul></div>
+<div class="tc"><h4>🧪 EDA (Exploratory Data Analysis)</h4><ul><li>Data profiling and inspection</li><li>Handling outliers</li><li>Feature distributions</li><li>Correlation matrices</li><li>Missing data analysis</li></ul></div>
+</div>
+<div class="res">
+<h3>📚 Phase 2 — Courses & Resources</h3>
+<div class="rl">
+<a href="https://www.coursera.org/learn/data-analysis-with-python" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Data Analysis with Python</div><div class="rp">IBM · Coursera · Pandas, NumPy, scikit-learn</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.coursera.org/learn/packt-numpy-matplotlib-pandas-data-science-prerequisites-emilz" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">NumPy, Matplotlib & Pandas – Data Science Prerequisites</div><div class="rp">Packt · Coursera · Updated May 2025</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.kaggle.com/learn/pandas" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Pandas Micro-Course</div><div class="rp">Kaggle Learn · Hands-on exercises, instant feedback</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.kaggle.com/learn/data-visualization" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Data Visualization</div><div class="rp">Kaggle Learn · Seaborn and Matplotlib</div></div>
+<span class="ra">↗</span></a>
+<a href="https://numpy.org/doc/stable/user/quickstart.html" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">NumPy Official Quickstart Tutorial</div><div class="rp">NumPy.org · Official documentation, beginner-friendly</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.khanacademy.org/math/statistics-probability" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Statistics & Probability</div><div class="rp">Khan Academy · Complete free course · 38.5+ hours</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.3blue1brown.com/topics/linear-algebra" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Essence of Linear Algebra (Video Series)</div><div class="rp">3Blue1Brown · Visual geometric intuition · Highly recommended</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.3blue1brown.com/topics/calculus" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Essence of Calculus (Video Series)</div><div class="rp">3Blue1Brown · Derivatives, integrals, gradients visually</div></div>
+<span class="ra">↗</span></a>
+</div></div>
+<div class="tip"><div class="tt">💡 Phase 2 Tips</div><p>Work with real datasets from Kaggle. Practice loading, cleaning, and visualizing CSV files daily. Math doesn't need to be perfect before moving on — build intuition with 3Blue1Brown's visual explanations, then deepen as needed. Do a full EDA project on a dataset of your choice.</p></div>
+</div></div>
+</div>
+
+<div id="ml" class="section">
+<div class="phase">
+<div class="phase-header ph3" onclick="tog(this)">
+<div class="phase-icon">🤖</div>
+<div class="phase-title"><h2>Phase 3 — Machine Learning</h2><div class="meta">Month 3 · Classical ML · scikit-learn · Model evaluation</div></div>
+<div class="pt">▼</div></div>
+<div class="pb open">
+<div class="tg">
+<div class="tc"><h4>📐 Supervised Learning</h4><ul><li>Linear Regression</li><li>Logistic Regression</li><li>Decision Trees</li><li>Random Forests</li><li>Support Vector Machines (SVM)</li><li>K-Nearest Neighbors (KNN)</li><li>Naive Bayes</li><li>Gradient Boosting / XGBoost</li></ul></div>
+<div class="tc"><h4>🔍 Unsupervised Learning</h4><ul><li>K-Means Clustering</li><li>Hierarchical Clustering</li><li>DBSCAN</li><li>Principal Component Analysis (PCA)</li><li>t-SNE visualization</li><li>Anomaly Detection</li></ul></div>
+<div class="tc"><h4>⚙️ Model Evaluation</h4><ul><li>Train/Test/Validation splits</li><li>Cross-validation (k-fold)</li><li>Accuracy, Precision, Recall, F1</li><li>ROC curve and AUC</li><li>Confusion matrix</li><li>MSE, RMSE, MAE, R²</li></ul></div>
+<div class="tc"><h4>🛠️ Feature Engineering</h4><ul><li>Feature scaling (StandardScaler)</li><li>One-hot encoding, label encoding</li><li>Handling missing values</li><li>Feature selection methods</li><li>Polynomial features</li><li>scikit-learn Pipelines</li></ul></div>
+<div class="tc"><h4>🎛️ Hyperparameter Tuning</h4><ul><li>GridSearchCV, RandomizedSearch</li><li>Bias-variance tradeoff</li><li>Overfitting vs. underfitting</li><li>Regularization (L1/L2, Ridge, Lasso)</li><li>Learning curves analysis</li></ul></div>
+<div class="tc"><h4>🏆 Ensemble Methods</h4><ul><li>Bagging and Boosting</li><li>Random Forests (in depth)</li><li>AdaBoost, Gradient Boosting</li><li>XGBoost, LightGBM, CatBoost</li><li>Stacking and blending</li></ul></div>
+</div>
+<div class="res">
+<h3>📚 Phase 3 — Courses & Resources</h3>
+<div class="rl">
+<a href="https://www.coursera.org/specializations/machine-learning-introduction" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Machine Learning Specialization (3 Courses)</div><div class="rp">Andrew Ng · Stanford + DeepLearning.AI · Coursera · ⭐ 4.9 · 4.8M+ learners</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.kaggle.com/learn/intro-to-machine-learning" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Intro to Machine Learning</div><div class="rp">Kaggle Learn · Beginner-friendly, instant practice</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.kaggle.com/learn/intermediate-machine-learning" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Intermediate Machine Learning</div><div class="rp">Kaggle Learn · Missing values, XGBoost, pipelines, data leakage</div></div>
+<span class="ra">↗</span></a>
+<a href="https://scikit-learn.org/stable/tutorial/index.html" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">scikit-learn Official Tutorials</div><div class="rp">scikit-learn.org · Complete library documentation</div></div>
+<span class="ra">↗</span></a>
+<a href="https://cs229.stanford.edu/" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Stanford CS229: Machine Learning</div><div class="rp">Stanford University · Lecture notes &amp; advanced theory · Andrew Ng</div></div>
+<span class="ra">↗</span></a>
+<a href="https://ocw.mit.edu/courses/6-034-artificial-intelligence-fall-2010/" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">MIT 6.034: Artificial Intelligence</div><div class="rp">MIT OpenCourseWare · Full lectures, problem sets, exams</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.kaggle.com/learn/feature-engineering" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Feature Engineering</div><div class="rp">Kaggle Learn · Mutual info, clustering, PCA for features</div></div>
+<span class="ra">↗</span></a>
+</div></div>
+<div class="tip"><div class="tt">💡 Phase 3 Tips</div><p>Build every ML algorithm first with scikit-learn, then try to understand the math behind it. Participate in a Kaggle competition — Titanic or House Prices are great starters. Andrew Ng's Machine Learning Specialization is the gold standard for building intuition. Read the scikit-learn user guide for each algorithm.</p></div>
+</div></div>
+</div>
+
+<div id="dl" class="section">
+<div class="phase">
+<div class="phase-header ph4" onclick="tog(this)">
+<div class="phase-icon">🧠</div>
+<div class="phase-title"><h2>Phase 4 — Deep Learning Foundations</h2><div class="meta">Month 4 · Neural Networks · PyTorch · CNNs · RNNs</div></div>
+<div class="pt">▼</div></div>
+<div class="pb open">
+<div class="tg">
+<div class="tc"><h4>🧩 Neural Network Basics</h4><ul><li>Perceptrons and neurons</li><li>Activation functions (ReLU, Sigmoid, Softmax)</li><li>Forward pass computation</li><li>Loss functions (MSE, CrossEntropy)</li><li>Backpropagation algorithm</li><li>Gradient descent (SGD, Adam, RMSprop)</li></ul></div>
+<div class="tc"><h4>🏗️ Building Neural Networks</h4><ul><li>Multi-layer perceptrons (MLP)</li><li>Weight initialization (Xavier, He)</li><li>Batch normalization</li><li>Dropout regularization</li><li>Early stopping</li><li>Learning rate scheduling</li></ul></div>
+<div class="tc"><h4>⚡ PyTorch (Primary)</h4><ul><li>Tensors and autograd</li><li>torch.nn module</li><li>DataLoader and custom datasets</li><li>Training/validation loops</li><li>GPU training with CUDA</li><li>Saving and loading models</li></ul></div>
+<div class="tc"><h4>🖼️ CNNs</h4><ul><li>Conv layers, pooling layers</li><li>Feature maps and filters</li><li>Classic architectures (LeNet, VGG)</li><li>ResNet &amp; skip connections</li><li>Transfer learning</li><li>Image augmentation</li></ul></div>
+<div class="tc"><h4>🔄 RNNs & LSTMs</h4><ul><li>Sequence modeling problems</li><li>Vanilla RNNs &amp; vanishing gradients</li><li>LSTM (Long Short-Term Memory)</li><li>GRU (Gated Recurrent Unit)</li><li>Bidirectional RNNs</li><li>Time series forecasting</li></ul></div>
+<div class="tc"><h4>🟢 TensorFlow/Keras (Alternative)</h4><ul><li>Keras Sequential API</li><li>Functional API for complex models</li><li>Model compilation</li><li>Callbacks (ModelCheckpoint, TB)</li><li>TF data pipelines</li></ul></div>
+</div>
+<div class="res">
+<h3>📚 Phase 4 — Courses & Resources</h3>
+<div class="rl">
+<a href="https://www.coursera.org/specializations/deep-learning" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Deep Learning Specialization (5 Courses)</div><div class="rp">Andrew Ng · DeepLearning.AI · Coursera · CNNs, RNNs, Transformers · ⭐ 4.9</div></div>
+<span class="ra">↗</span></a>
+<a href="https://course.fast.ai/" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Practical Deep Learning for Coders</div><div class="rp">fast.ai · Jeremy Howard · Free · Code-first · CV, NLP, tabular, collaborative filtering</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.learnpytorch.io/" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Zero to Mastery: Learn PyTorch for Deep Learning</div><div class="rp">learnpytorch.io · Free online book + 25-hour YouTube course</div></div>
+<span class="ra">↗</span></a>
+<a href="https://docs.pytorch.org/tutorials/" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Official PyTorch Tutorials</div><div class="rp">PyTorch.org · All levels · Google Colab notebooks</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.tensorflow.org/tutorials" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">TensorFlow Official Tutorials</div><div class="rp">TensorFlow.org · Beginner to expert</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.3blue1brown.com/topics/neural-networks" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Neural Networks Visual Series</div><div class="rp">3Blue1Brown · Backpropagation, gradient descent, Transformers</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.kaggle.com/learn/intro-to-deep-learning" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Intro to Deep Learning</div><div class="rp">Kaggle Learn · Keras, neural network fundamentals</div></div>
+<span class="ra">↗</span></a>
+</div></div>
+<div class="tip"><div class="tt">💡 Phase 4 Tips</div><p>PyTorch is now dominant in both research and increasingly in industry. Implement backpropagation from scratch once to really understand it. Use Google Colab for free GPU access. fast.ai's approach (top-down, code-first) is excellent if you learn better by doing before understanding theory.</p></div>
+</div></div>
+
+<div class="phase" style="margin-top:24px">
+<div class="phase-header ph5" onclick="tog(this)">
+<div class="phase-icon">🔭</div>
+<div class="phase-title"><h2>Phase 5 — Advanced Deep Learning</h2><div class="meta">Month 5 · Transformers · NLP · Computer Vision · GenAI</div></div>
+<div class="pt">▼</div></div>
+<div class="pb open">
+<div class="tg">
+<div class="tc"><h4>⚡ Attention & Transformers</h4><ul><li>Self-attention mechanism</li><li>Multi-head attention</li><li>Positional encoding</li><li>Encoder-decoder architecture</li><li>"Attention is All You Need" paper</li><li>BERT, GPT, T5 architectures</li></ul></div>
+<div class="tc"><h4>💬 NLP Tasks</h4><ul><li>Text preprocessing &amp; tokenization</li><li>Word embeddings (Word2Vec, GloVe)</li><li>Sentiment analysis</li><li>Named entity recognition (NER)</li><li>Text classification</li><li>Machine translation, summarization</li><li>Question answering</li></ul></div>
+<div class="tc"><h4>👁️ Advanced Computer Vision</h4><ul><li>Object detection (YOLO, Faster R-CNN)</li><li>Semantic segmentation (U-Net)</li><li>Vision Transformers (ViT)</li><li>CLIP (vision-language models)</li><li>Image generation with GANs</li><li>Diffusion models overview</li></ul></div>
+<div class="tc"><h4>🤗 Hugging Face</h4><ul><li>Transformers library</li><li>Pre-trained model hub</li><li>Datasets library</li><li>Tokenizers</li><li>Fine-tuning BERT/GPT</li><li>Inference pipelines</li><li>Gradio for demos</li></ul></div>
+<div class="tc"><h4>🎓 Generative AI</h4><ul><li>Generative Adversarial Networks (GAN)</li><li>Variational Autoencoders (VAE)</li><li>Diffusion models (DDPM, stable diffusion)</li><li>Large Language Models (LLMs)</li><li>Prompt engineering</li><li>In-context / few-shot learning</li></ul></div>
+<div class="tc"><h4>🧪 Training Best Practices</h4><ul><li>Experiment tracking (W&amp;B, MLflow)</li><li>Mixed precision training (FP16)</li><li>Gradient accumulation &amp; checkpointing</li><li>Efficient fine-tuning (LoRA, QLoRA)</li><li>Model evaluation and benchmarks</li><li>RLHF overview</li></ul></div>
+</div>
+<div class="res">
+<h3>📚 Phase 5 — Courses & Resources</h3>
+<div class="rl">
+<a href="https://huggingface.co/learn/llm-course/chapter1/1" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Hugging Face LLM Course</div><div class="rp">Hugging Face · Free · NLP → Transformers → Fine-tuning → LLMs</div></div>
+<span class="ra">↗</span></a>
+<a href="https://github.com/mlabonne/llm-course" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">LLM Course 2025 (GitHub)</div><div class="rp">mlabonne · 41k+ GitHub stars · LLM Scientist &amp; Engineer roadmaps</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.youtube.com/watch?v=ySEx_Bqxvvo&list=PLoROMvodv4rOSH4v6133s9LFPRHjEmbmJ" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Stanford CS224N: NLP with Deep Learning</div><div class="rp">Stanford University · Prof. Christopher Manning · Free YouTube playlist</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.coursera.org/specializations/deep-learning" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Deep Learning Specialization — Courses 4 & 5</div><div class="rp">DeepLearning.AI · CNNs (Course 4), Sequence Models (Course 5)</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.coursera.org/learn/deep-learning-computer-vision" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Deep Learning Applications for Computer Vision</div><div class="rp">University of Colorado Boulder · Coursera</div></div>
+<span class="ra">↗</span></a>
+</div></div>
+<div class="tip"><div class="tt">💡 Phase 5 Tips</div><p>The Transformer architecture is the foundation of modern AI. Spend real time on it. 3Blue1Brown's visual explanation of Transformers (at 3blue1brown.com/topics/neural-networks) is excellent. After understanding the theory, fine-tune a BERT or GPT-2 model on a custom task using Hugging Face.</p></div>
+</div></div>
+</div>
+</div>
+
+<div id="res" class="section">
+<div class="sh">🔬 Research Track — Month 6+</div>
+<p style="color:#94a3b8;margin-bottom:22px;font-size:0.87em">For those pursuing AI research, academia, or building novel AI systems. Focus on deep theory, reading papers, and contributing to the research community.</p>
+<div style="background:#131929;border:1px solid #2d3748;border-radius:14px;padding:22px;margin-bottom:20px">
+<h3 style="color:#a5b4fc;margin-bottom:6px">📐 Step 1 — Deepen Mathematical Foundations</h3>
+<p style="color:#94a3b8;font-size:0.82em;margin-bottom:16px">Months 6–7: Rigorous math for research-level ML</p>
+<div class="sr"><div class="sn">1</div><div class="sc"><strong>Advanced Linear Algebra</strong><p>Eigendecomposition, SVD, matrix factorization, spectral theory, positive definite matrices</p></div></div>
+<div class="sr"><div class="sn">2</div><div class="sc"><strong>Convex Optimization</strong><p>Convex sets and functions, Lagrangian methods, KKT conditions, gradient-based optimization</p></div></div>
+<div class="sr"><div class="sn">3</div><div class="sc"><strong>Probabilistic Graphical Models</strong><p>Bayesian networks, MRFs, variational inference, expectation-maximization (EM), MCMC</p></div></div>
+<div class="sr"><div class="sn">4</div><div class="sc"><strong>Information Theory</strong><p>Entropy, KL divergence, mutual information, rate-distortion theory</p></div></div>
+</div>
+<div style="background:#131929;border:1px solid #2d3748;border-radius:14px;padding:22px;margin-bottom:20px">
+<h3 style="color:#a5b4fc;margin-bottom:6px">📄 Step 2 — Read Research Papers</h3>
+<p style="color:#94a3b8;font-size:0.82em;margin-bottom:16px">Build systematic paper-reading skills</p>
+<div class="sr"><div class="sn">1</div><div class="sc"><strong>Foundational Papers (Must-Read)</strong><p>Attention is All You Need (2017) · ResNet (2015) · GAN (2014) · BERT (2018) · GPT-3 (2020)</p></div></div>
+<div class="sr"><div class="sn">2</div><div class="sc"><strong>Paper Reading Strategy</strong><p>Pass 1: title, abstract, conclusion. Pass 2: figures, method. Pass 3: full detail + reproduce</p></div></div>
+<div class="sr"><div class="sn">3</div><div class="sc"><strong>Track Current Research</strong><p>Follow arXiv (cs.LG, cs.CL), Papers with Code, Yannic Kilcher YouTube, AI Twitter/X</p></div></div>
+<div class="sr"><div class="sn">4</div><div class="sc"><strong>Reproduce a Paper</strong><p>Implement a simpler paper from scratch. Document and share on GitHub / Papers with Code</p></div></div>
+</div>
+<div style="background:#131929;border:1px solid #2d3748;border-radius:14px;padding:22px;margin-bottom:20px">
+<h3 style="color:#a5b4fc;margin-bottom:6px">🔬 Step 3 — Specialize</h3>
+<p style="color:#94a3b8;font-size:0.82em;margin-bottom:16px">Choose a specific research direction</p>
+<div class="sr"><div class="sn">A</div><div class="sc"><strong>NLP / Large Language Models</strong><p>Pre-training, RLHF, alignment, reasoning, long context, multimodal LLMs, agents</p></div></div>
+<div class="sr"><div class="sn">B</div><div class="sc"><strong>Computer Vision</strong><p>Diffusion models, CLIP, NeRF, 3D vision, video understanding, multimodal</p></div></div>
+<div class="sr"><div class="sn">C</div><div class="sc"><strong>Reinforcement Learning</strong><p>Policy gradients, PPO, model-based RL, multi-agent RL, offline RL, RLHF</p></div></div>
+<div class="sr"><div class="sn">D</div><div class="sc"><strong>Generative Models</strong><p>Diffusion models, score-based models, flow matching, normalizing flows</p></div></div>
+</div>
+<div class="res">
+<h3>📚 Research Track Resources</h3>
+<div class="rl">
+<a href="https://arxiv.org/list/cs.LG/recent" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">arXiv Machine Learning (cs.LG)</div><div class="rp">arXiv.org · Latest research papers published daily</div></div>
+<span class="ra">↗</span></a>
+<a href="https://paperswithcode.com/" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Papers with Code</div><div class="rp">paperswithcode.com · SOTA benchmarks, implementations, datasets</div></div>
+<span class="ra">↗</span></a>
+<a href="https://huggingface.co/blog/mlabonne/llm-course" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">LLM Course 2025 — LLM Scientist Roadmap</div><div class="rp">Hugging Face · mlabonne · Pre-training, RLHF, alignment, evaluation, quantization</div></div>
+<span class="ra">↗</span></a>
+<a href="https://ocw.mit.edu/courses/6-s087-foundation-models-and-generative-ai-january-iap-2024/" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">MIT 6.S087: Foundation Models and Generative AI</div><div class="rp">MIT OCW · 2024 · ChatGPT, DALL-E, AlphaFold, self-driving cars</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.deeplearning.ai/courses/" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">DeepLearning.AI Short Courses</div><div class="rp">DeepLearning.AI · 150+ programs on cutting-edge AI topics</div></div>
+<span class="ra">↗</span></a>
+</div></div>
+</div>
+
+<div id="dev" class="section">
+<div class="sh">💻 Developer Track — Month 6+</div>
+<p style="color:#94a3b8;margin-bottom:22px;font-size:0.87em">For those building production AI systems, ML engineering, LLM applications, and deploying models at scale.</p>
+<div style="background:#131929;border:1px solid #2d3748;border-radius:14px;padding:22px;margin-bottom:20px">
+<h3 style="color:#a5b4fc;margin-bottom:6px">🏗️ Step 1 — ML Engineering Basics</h3>
+<p style="color:#94a3b8;font-size:0.82em;margin-bottom:16px">Month 6: Build production-ready ML skills</p>
+<div class="sr"><div class="sn">1</div><div class="sc"><strong>Software Engineering for ML</strong><p>Clean code, testing (pytest), logging, Git/GitHub, code documentation</p></div></div>
+<div class="sr"><div class="sn">2</div><div class="sc"><strong>Data Pipelines</strong><p>ETL processes, data validation, feature stores, Apache Airflow basics</p></div></div>
+<div class="sr"><div class="sn">3</div><div class="sc"><strong>Experiment Tracking</strong><p>MLflow, Weights &amp; Biases (W&amp;B), model versioning, reproducible experiments</p></div></div>
+<div class="sr"><div class="sn">4</div><div class="sc"><strong>Model Serving</strong><p>FastAPI REST endpoints, Docker containers, model serialization (ONNX, pickle)</p></div></div>
+</div>
+<div style="background:#131929;border:1px solid #2d3748;border-radius:14px;padding:22px;margin-bottom:20px">
+<h3 style="color:#a5b4fc;margin-bottom:6px">🚀 Step 2 — MLOps & Cloud Deployment</h3>
+<p style="color:#94a3b8;font-size:0.82em;margin-bottom:16px">Deploy models to production reliably</p>
+<div class="sr"><div class="sn">1</div><div class="sc"><strong>CI/CD for ML</strong><p>GitHub Actions workflows, automated model testing, pipeline automation</p></div></div>
+<div class="sr"><div class="sn">2</div><div class="sc"><strong>Cloud Platforms</strong><p>AWS SageMaker, Google Cloud AI, Azure ML, Hugging Face Spaces for demos</p></div></div>
+<div class="sr"><div class="sn">3</div><div class="sc"><strong>Model Monitoring</strong><p>Data drift detection, performance monitoring, retraining pipelines</p></div></div>
+<div class="sr"><div class="sn">4</div><div class="sc"><strong>Inference Optimization</strong><p>Quantization, ONNX export, TensorRT, knowledge distillation, efficient batching</p></div></div>
+</div>
+<div style="background:#131929;border:1px solid #2d3748;border-radius:14px;padding:22px;margin-bottom:20px">
+<h3 style="color:#a5b4fc;margin-bottom:6px">🤖 Step 3 — LLM Application Development</h3>
+<p style="color:#94a3b8;font-size:0.82em;margin-bottom:16px">Build real-world AI applications with LLMs</p>
+<div class="sr"><div class="sn">1</div><div class="sc"><strong>LLM APIs & Prompt Engineering</strong><p>OpenAI API, Anthropic API, system prompts, CoT prompting, few-shot examples</p></div></div>
+<div class="sr"><div class="sn">2</div><div class="sc"><strong>LangChain / LlamaIndex</strong><p>Chains, agents, tools, memory, document loaders, vector databases</p></div></div>
+<div class="sr"><div class="sn">3</div><div class="sc"><strong>RAG Systems</strong><p>Embeddings, vector DBs (FAISS, Pinecone, Chroma), chunking strategies, RAG evaluation</p></div></div>
+<div class="sr"><div class="sn">4</div><div class="sc"><strong>Fine-tuning LLMs</strong><p>LoRA, QLoRA, PEFT library, instruction tuning datasets, evaluating fine-tuned models</p></div></div>
+</div>
+<div class="res">
+<h3>📚 Developer Track Resources</h3>
+<div class="rl">
+<a href="https://www.coursera.org/learn/introduction-to-machine-learning-in-production" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Machine Learning in Production</div><div class="rp">Andrew Ng · DeepLearning.AI · Coursera · Project scoping, deployment, MLOps</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.coursera.org/specializations/building-llms-with-huggingface-langchain" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">Building LLMs with Hugging Face and LangChain</div><div class="rp">Edureka · Coursera · LLM apps, RAG, FastAPI, Docker, deployment</div></div>
+<span class="ra">↗</span></a>
+<a href="https://huggingface.co/learn" target="_blank" class="ri">
+<span class="rb bf">FREE</span>
+<div><div class="rn">Hugging Face Learn — All Courses</div><div class="rp">Hugging Face · NLP, Computer Vision, Audio, RL, AI Agents</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.coursera.org/professional-certificates/ai-engineer" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">IBM AI Engineering Professional Certificate</div><div class="rp">IBM · Coursera · CNNs, PyTorch, LLMs, RAG, computer vision, deployment</div></div>
+<span class="ra">↗</span></a>
+<a href="https://www.deeplearning.ai/courses/" target="_blank" class="ri">
+<span class="rb ba">FREE AUDIT</span>
+<div><div class="rn">DeepLearning.AI Short Courses</div><div class="rp">DeepLearning.AI · LangChain, LlamaIndex, RAG, prompt engineering, agents</div></div>
+<span class="ra">↗</span></a>
+</div></div>
+</div>
+
+<div id="proj" class="section">
+<div class="sh">🛠️ Portfolio Projects by Phase</div>
+<p style="color:#94a3b8;margin-bottom:18px;font-size:0.85em">Build real projects as you learn. Every project should be on GitHub with a clean README. Quality over quantity.</p>
+
+<div class="sh" style="font-size:0.95em;color:#6366f1;border-bottom-color:#6366f1;margin-top:10px">Month 1–2: Python & Data Projects</div>
+<div class="pc"><h4>📊 Exploratory Data Analysis (EDA) <span class="d de">EASY</span></h4><p>Pick a Kaggle dataset (Titanic, Wine Quality, Iris). Load with Pandas, handle missing values, create visualizations with Seaborn, write a summary of findings. Share as a Kaggle notebook.</p></div>
+<div class="pc"><h4>📈 Stock Price Visualizer <span class="d de">EASY</span></h4><p>Use yfinance library to fetch stock data. Create candlestick charts, moving averages, and compare multiple stocks. Practice all your Pandas and Matplotlib skills.</p></div>
+
+<div class="sh" style="font-size:0.95em;color:#6366f1;border-bottom-color:#6366f1">Month 3: Machine Learning Projects</div>
+<div class="pc"><h4>🏠 House Price Prediction <span class="d de">EASY</span></h4><p>Kaggle House Prices dataset. Full ML pipeline: EDA → feature engineering → multiple models (Linear, RF, XGBoost) → cross-validation → Kaggle submission. Learn the complete ML workflow.</p></div>
+<div class="pc"><h4>🛒 Customer Segmentation <span class="d dm">MEDIUM</span></h4><p>Apply K-Means and PCA to a customer dataset. Visualize clusters with 2D PCA plots, interpret business value of each segment, try different K values and evaluate with silhouette score.</p></div>
+<div class="pc"><h4>🚢 Titanic Survival (Kaggle Competition) <span class="d de">EASY</span></h4><p>The classic intro competition. Engineer features, handle missing values, try multiple classifiers, submit to Kaggle and iterate to improve your score. Great for learning the full pipeline.</p></div>
+
+<div class="sh" style="font-size:0.95em;color:#6366f1;border-bottom-color:#6366f1">Month 4–5: Deep Learning Projects</div>
+<div class="pc"><h4>🖼️ Image Classifier (CNN) <span class="d dm">MEDIUM</span></h4><p>Build a CNN in PyTorch for CIFAR-10 or custom images. Implement from scratch, then use ResNet18 transfer learning. Apply augmentation, batch norm, dropout. Compare performance.</p></div>
+<div class="pc"><h4>💬 Sentiment Analysis App <span class="d dm">MEDIUM</span></h4><p>Fine-tune DistilBERT on IMDB reviews using Hugging Face Transformers. Deploy with Gradio. Share on Hugging Face Spaces. Excellent portfolio piece showing end-to-end NLP skills.</p></div>
+<div class="pc"><h4>📈 LSTM Time Series Forecasting <span class="d dm">MEDIUM</span></h4><p>Forecast stock prices or weather. Build LSTM in PyTorch, compare to ARIMA/Prophet baseline, visualize predictions vs. actual. Great for demonstrating sequence modeling skills.</p></div>
+
+<div class="sh" style="font-size:0.95em;color:#6366f1;border-bottom-color:#6366f1">Month 6: Capstone Projects</div>
+<div class="pc"><h4>🤖 RAG-Powered Document Q&A Chatbot <span class="d dh">HARD</span></h4><p>Build a chatbot that answers questions from uploaded PDFs using LangChain, FAISS vector store, and an LLM (OpenAI or local Llama). Serve with FastAPI. Best developer capstone project.</p></div>
+<div class="pc"><h4>🔬 Paper Reproduction Project <span class="d dh">HARD</span></h4><p>Reproduce a seminal paper (Word2Vec, VAE, DCGAN) from scratch in PyTorch. Document code, write a blog post explaining your learnings, submit to Papers with Code. Best research portfolio piece.</p></div>
+
+<div class="tip"><div class="tt">💡 Portfolio Tips</div><p>Every GitHub project needs: a clear README (problem, approach, results), working code, visualizations, and a brief write-up. Share projects on LinkedIn as you complete them. Kaggle notebooks shared publicly get views and help your credibility. Aim for 5 high-quality projects over 20 mediocre ones.</p></div>
+</div>
+
+</div>
+<script>
+function show(id,el){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+el.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function tog(h){
+const b=h.nextElementSibling;
+const t=h.querySelector('.pt');
+b.classList.toggle('open');
+t.classList.toggle('open');
+}
+</script>
+</body></html>
